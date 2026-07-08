@@ -18,6 +18,7 @@ import Blog from "@/pages/blog";
 import BlogDetail from "@/pages/blog-detail";
 import Users from "@/pages/users";
 import Categories from "@/pages/categories";
+import Chat from "@/pages/chat";
 
 const queryClient = new QueryClient();
 
@@ -26,6 +27,7 @@ function Router() {
     <AppLayout>
       <Switch>
         <Route path="/" component={Dashboard} />
+        <Route path="/chat" component={Chat} />
         <Route path="/medicines" component={Medicines} />
         <Route path="/medicines/:id" component={MedicineDetail} />
         <Route path="/inventory" component={Inventory} />

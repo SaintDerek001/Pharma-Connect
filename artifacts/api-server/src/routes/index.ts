@@ -9,6 +9,7 @@ import remindersRouter from "./reminders";
 import blogRouter from "./blog";
 import interactionsRouter from "./interactions";
 import analyticsRouter from "./analytics";
+import chatRouter from "./chat";
 
 const router: IRouter = Router();
 
@@ -22,5 +23,6 @@ router.use(remindersRouter);
 router.use(blogRouter);
 router.use(interactionsRouter);
 router.use(analyticsRouter);
+router.use(chatRouter);
 
 export default router;

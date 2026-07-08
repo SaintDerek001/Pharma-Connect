@@ -17,6 +17,8 @@ tags:
     description: Prescription management
   - name: orders
     description: Order management
+  - name: chat
+    description: Real-time chat between patients and pharmacists
   - name: inventory
     description: Inventory management
   - name: users
@@ -597,6 +599,187 @@ paths:
               schema:
                 $ref: "#/components/schemas/BlogPost"
 
+  # ── Chat ──
+  /conversations:
+    get:
+      operationId: listConversations
+      tags: [chat]
+      summary: List conversations
+      parameters:
+        - name: patientId
+          in: query
+          schema: { type: integer }
+        - name: pharmacistId
+          in: query
+          schema: { type: integer }
+        - name: status
+          in: query
+          schema: { type: string, enum: [open, closed] }
+      responses:
+        "200":
+          description: List of conversations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Conversation"
+    post:
+      operationId: createConversation
+      tags: [chat]
+      summary: Start a new conversation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConversationInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Conversation"
+
+  /conversations/{id}:
+    get:
+      operationId: getConversation
+      tags: [chat]
+      summary: Get conversation details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Conversation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Conversation"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateConversation
+      tags: [chat]
+      summary: Update conversation (e.g. assign pharmacist, close)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConversationUpdate"
+      responses:
+        "200":
+          description: Updated conversation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Conversation"
+
+  /conversations/{id}/messages:
+    get:
+      operationId: getConversationMessages
+      tags: [chat]
+      summary: Get messages in a conversation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+        - name: since
+          in: query
+          description: Only return messages after this message ID (for polling)
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Messages list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Message"
+    post:
+      operationId: sendMessage
+      tags: [chat]
+      summary: Send a message in a conversation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MessageInput"
+      responses:
+        "201":
+          description: Message sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Message"
+
+  /conversations/{id}/read:
+    post:
+      operationId: markConversationRead
+      tags: [chat]
+      summary: Mark all messages in conversation as read for a user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [userId]
+              properties:
+                userId: { type: integer }
+      responses:
+        "200":
+          description: Marked as read
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  updated: { type: integer }
+
+  /conversations/unread-count:
+    get:
+      operationId: getUnreadCount
+      tags: [chat]
+      summary: Get unread message count for a user
+      parameters:
+        - name: userId
+          in: query
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Unread count
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [count]
+                properties:
+                  count: { type: integer }
+
   # ── Analytics / Dashboard ──
   /analytics/dashboard:
     get:
@@ -1004,3 +1187,58 @@ components:
       properties:
         category: { type: string }
         count: { type: integer }
+
+    Conversation:
+      type: object
+      required: [id, subject, patientId, patientName, status, lastMessageAt, createdAt]
+      properties:
+        id: { type: integer }
+        subject: { type: string }
+        patientId: { type: integer }
+        patientName: { type: string }
+        pharmacistId: { type: ["integer", "null"] }
+        pharmacistName: { type: ["string", "null"] }
+        prescriptionId: { type: ["integer", "null"] }
+        status: { type: string, enum: [open, closed] }
+        lastMessageAt: { type: string }
+        createdAt: { type: string }
+
+    ConversationInput:
+      type: object
+      required: [subject, patientId, patientName]
+      properties:
+        subject: { type: string }
+        patientId: { type: integer }
+        patientName: { type: string }
+        pharmacistId: { type: integer }
+        pharmacistName: { type: string }
+        prescriptionId: { type: integer }
+
+    ConversationUpdate:
+      type: object
+      properties:
+        pharmacistId: { type: integer }
+        pharmacistName: { type: string }
+        status: { type: string, enum: [open, closed] }
+
+    Message:
+      type: object
+      required: [id, conversationId, senderId, senderName, senderRole, content, isRead, createdAt]
+      properties:
+        id: { type: integer }
+        conversationId: { type: integer }
+        senderId: { type: integer }
+        senderName: { type: string }
+        senderRole: { type: string }
+        content: { type: string }
+        isRead: { type: boolean }
+        createdAt: { type: string }
+
+    MessageInput:
+      type: object
+      required: [senderId, senderName, senderRole, content]
+      properties:
+        senderId: { type: integer }
+        senderName: { type: string }
+        senderRole: { type: string }
+        content: { type: string }

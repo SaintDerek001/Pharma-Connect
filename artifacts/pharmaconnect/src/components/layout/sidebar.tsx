@@ -1,12 +1,21 @@
 import React from "react";
 import { Link, useLocation } from "wouter";
-import { Home, Pill, Box, FileText, ShoppingCart, BarChart3, Bell, AlertTriangle, BookOpen, Users, Tags } from "lucide-react";
+import { Home, Pill, Box, FileText, ShoppingCart, BarChart3, Bell, AlertTriangle, BookOpen, Users, Tags, MessageSquare } from "lucide-react";
+import { useGetUnreadCount } from "@workspace/api-client-react";
 
 export function Sidebar() {
   const [location] = useLocation();
 
+  const { data: unreadData } = useGetUnreadCount(
+    { userId: 1 },
+    { query: { refetchInterval: 5000 } }
+  );
+
+  const unreadCount = unreadData?.count || 0;
+
   const links = [
     { href: "/", label: "Dashboard", icon: Home },
+    { href: "/chat", label: "Chat", icon: MessageSquare, badge: unreadCount },
     { href: "/medicines", label: "Medicines", icon: Pill },
     { href: "/inventory", label: "Inventory", icon: Box },
     { href: "/prescriptions", label: "Prescriptions", icon: FileText },
@@ -35,14 +44,21 @@ export function Sidebar() {
             <Link
               key={link.href}
               href={link.href}
-              className={`flex items-center gap-3 px-3 py-2 rounded-md transition-colors ${
+              className={`flex items-center justify-between px-3 py-2 rounded-md transition-colors ${
                 isActive
                   ? "bg-primary text-primary-foreground font-medium"
                   : "text-muted-foreground hover:bg-secondary hover:text-secondary-foreground"
               }`}
             >
-              <Icon className="h-5 w-5" />
-              {link.label}
+              <div className="flex items-center gap-3">
+                <Icon className="h-5 w-5" />
+                {link.label}
+              </div>
+              {link.badge && link.badge > 0 ? (
+                <span className="bg-destructive text-destructive-foreground text-xs font-bold px-2 py-0.5 rounded-full">
+                  {link.badge}
+                </span>
+              ) : null}
             </Link>
           );
         })}

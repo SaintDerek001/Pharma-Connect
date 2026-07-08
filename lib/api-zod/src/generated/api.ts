@@ -808,6 +808,182 @@ export const GetBlogPostResponse = zod.object({
 
 
 /**
+ * @summary List conversations
+ */
+export const ListConversationsQueryParams = zod.object({
+  "patientId": zod.coerce.number().optional(),
+  "pharmacistId": zod.coerce.number().optional(),
+  "status": zod.enum(['open', 'closed']).optional()
+})
+
+export const ListConversationsResponseItem = zod.object({
+  "id": zod.number(),
+  "subject": zod.string(),
+  "patientId": zod.number(),
+  "patientName": zod.string(),
+  "pharmacistId": zod.number().nullish(),
+  "pharmacistName": zod.string().nullish(),
+  "prescriptionId": zod.number().nullish(),
+  "status": zod.enum(['open', 'closed']),
+  "lastMessageAt": zod.string(),
+  "createdAt": zod.string()
+})
+export const ListConversationsResponse = zod.array(ListConversationsResponseItem)
+
+
+/**
+ * @summary Start a new conversation
+ */
+export const CreateConversationBody = zod.object({
+  "subject": zod.string(),
+  "patientId": zod.number(),
+  "patientName": zod.string(),
+  "pharmacistId": zod.number().optional(),
+  "pharmacistName": zod.string().optional(),
+  "prescriptionId": zod.number().optional()
+})
+
+export const CreateConversationResponse = zod.object({
+  "id": zod.number(),
+  "subject": zod.string(),
+  "patientId": zod.number(),
+  "patientName": zod.string(),
+  "pharmacistId": zod.number().nullish(),
+  "pharmacistName": zod.string().nullish(),
+  "prescriptionId": zod.number().nullish(),
+  "status": zod.enum(['open', 'closed']),
+  "lastMessageAt": zod.string(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Get conversation details
+ */
+export const GetConversationParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const GetConversationResponse = zod.object({
+  "id": zod.number(),
+  "subject": zod.string(),
+  "patientId": zod.number(),
+  "patientName": zod.string(),
+  "pharmacistId": zod.number().nullish(),
+  "pharmacistName": zod.string().nullish(),
+  "prescriptionId": zod.number().nullish(),
+  "status": zod.enum(['open', 'closed']),
+  "lastMessageAt": zod.string(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Update conversation (e.g. assign pharmacist, close)
+ */
+export const UpdateConversationParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const UpdateConversationBody = zod.object({
+  "pharmacistId": zod.number().optional(),
+  "pharmacistName": zod.string().optional(),
+  "status": zod.enum(['open', 'closed']).optional()
+})
+
+export const UpdateConversationResponse = zod.object({
+  "id": zod.number(),
+  "subject": zod.string(),
+  "patientId": zod.number(),
+  "patientName": zod.string(),
+  "pharmacistId": zod.number().nullish(),
+  "pharmacistName": zod.string().nullish(),
+  "prescriptionId": zod.number().nullish(),
+  "status": zod.enum(['open', 'closed']),
+  "lastMessageAt": zod.string(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Get messages in a conversation
+ */
+export const GetConversationMessagesParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const GetConversationMessagesQueryParams = zod.object({
+  "since": zod.coerce.number().optional().describe('Only return messages after this message ID (for polling)')
+})
+
+export const GetConversationMessagesResponseItem = zod.object({
+  "id": zod.number(),
+  "conversationId": zod.number(),
+  "senderId": zod.number(),
+  "senderName": zod.string(),
+  "senderRole": zod.string(),
+  "content": zod.string(),
+  "isRead": zod.boolean(),
+  "createdAt": zod.string()
+})
+export const GetConversationMessagesResponse = zod.array(GetConversationMessagesResponseItem)
+
+
+/**
+ * @summary Send a message in a conversation
+ */
+export const SendMessageParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const SendMessageBody = zod.object({
+  "senderId": zod.number(),
+  "senderName": zod.string(),
+  "senderRole": zod.string(),
+  "content": zod.string()
+})
+
+export const SendMessageResponse = zod.object({
+  "id": zod.number(),
+  "conversationId": zod.number(),
+  "senderId": zod.number(),
+  "senderName": zod.string(),
+  "senderRole": zod.string(),
+  "content": zod.string(),
+  "isRead": zod.boolean(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Mark all messages in conversation as read for a user
+ */
+export const MarkConversationReadParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const MarkConversationReadBody = zod.object({
+  "userId": zod.number()
+})
+
+export const MarkConversationReadResponse = zod.object({
+  "updated": zod.number().optional()
+})
+
+
+/**
+ * @summary Get unread message count for a user
+ */
+export const GetUnreadCountQueryParams = zod.object({
+  "userId": zod.coerce.number()
+})
+
+export const GetUnreadCountResponse = zod.object({
+  "count": zod.number()
+})
+
+
+/**
  * @summary Get dashboard summary statistics
  */
 export const GetDashboardStatsResponse = zod.object({

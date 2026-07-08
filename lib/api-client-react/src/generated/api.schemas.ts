@@ -395,6 +395,71 @@ export interface CategoryDistribution {
   count: number;
 }
 
+export type ConversationStatus = typeof ConversationStatus[keyof typeof ConversationStatus];
+
+
+export const ConversationStatus = {
+  open: 'open',
+  closed: 'closed',
+} as const;
+
+export interface Conversation {
+  id: number;
+  subject: string;
+  patientId: number;
+  patientName: string;
+  /** @nullable */
+  pharmacistId?: number | null;
+  /** @nullable */
+  pharmacistName?: string | null;
+  /** @nullable */
+  prescriptionId?: number | null;
+  status: ConversationStatus;
+  lastMessageAt: string;
+  createdAt: string;
+}
+
+export interface ConversationInput {
+  subject: string;
+  patientId: number;
+  patientName: string;
+  pharmacistId?: number;
+  pharmacistName?: string;
+  prescriptionId?: number;
+}
+
+export type ConversationUpdateStatus = typeof ConversationUpdateStatus[keyof typeof ConversationUpdateStatus];
+
+
+export const ConversationUpdateStatus = {
+  open: 'open',
+  closed: 'closed',
+} as const;
+
+export interface ConversationUpdate {
+  pharmacistId?: number;
+  pharmacistName?: string;
+  status?: ConversationUpdateStatus;
+}
+
+export interface Message {
+  id: number;
+  conversationId: number;
+  senderId: number;
+  senderName: string;
+  senderRole: string;
+  content: string;
+  isRead: boolean;
+  createdAt: string;
+}
+
+export interface MessageInput {
+  senderId: number;
+  senderName: string;
+  senderRole: string;
+  content: string;
+}
+
 export type ListMedicinesParams = {
 search?: string;
 category?: string;
@@ -461,6 +526,43 @@ userId?: number;
 
 export type ListBlogPostsParams = {
 category?: string;
+};
+
+export type ListConversationsParams = {
+patientId?: number;
+pharmacistId?: number;
+status?: ListConversationsStatus;
+};
+
+export type ListConversationsStatus = typeof ListConversationsStatus[keyof typeof ListConversationsStatus];
+
+
+export const ListConversationsStatus = {
+  open: 'open',
+  closed: 'closed',
+} as const;
+
+export type GetConversationMessagesParams = {
+/**
+ * Only return messages after this message ID (for polling)
+ */
+since?: number;
+};
+
+export type MarkConversationReadBody = {
+  userId: number;
+};
+
+export type MarkConversationRead200 = {
+  updated?: number;
+};
+
+export type GetUnreadCountParams = {
+userId: number;
+};
+
+export type GetUnreadCount200 = {
+  count: number;
 };
 
 export type GetSalesAnalyticsParams = {
