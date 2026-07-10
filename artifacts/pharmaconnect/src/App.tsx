@@ -20,6 +20,7 @@ import BlogDetail from "@/pages/blog-detail";
 import Users from "@/pages/users";
 import Categories from "@/pages/categories";
 import Chat from "@/pages/chat";
+import SymptomChecker from "@/pages/symptom-checker";
 
 const queryClient = new QueryClient();
 
@@ -41,6 +42,7 @@ function Router() {
         <Route path="/blog/:id" component={BlogDetail} />
         <Route path="/users" component={Users} />
         <Route path="/categories" component={Categories} />
+        <Route path="/symptom-checker" component={SymptomChecker} />
         <Route component={NotFound} />
       </Switch>
     </AppLayout>

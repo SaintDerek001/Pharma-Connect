@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "wouter";
-import { Home, Pill, Box, FileText, ShoppingCart, BarChart3, Bell, AlertTriangle, BookOpen, Users, Tags, MessageSquare } from "lucide-react";
+import { Home, Pill, Box, FileText, ShoppingCart, BarChart3, Bell, AlertTriangle, BookOpen, Users, Tags, MessageSquare, Stethoscope } from "lucide-react";
 import { useGetUnreadCount, getGetUnreadCountQueryKey } from "@workspace/api-client-react";
 
 export function Sidebar() {
@@ -23,6 +23,7 @@ export function Sidebar() {
     { href: "/analytics", label: "Analytics", icon: BarChart3 },
     { href: "/reminders", label: "Reminders", icon: Bell },
     { href: "/interactions", label: "Interactions", icon: AlertTriangle },
+    { href: "/symptom-checker", label: "Symptom Checker", icon: Stethoscope },
     { href: "/blog", label: "Blog", icon: BookOpen },
     { href: "/users", label: "Users", icon: Users },
     { href: "/categories", label: "Categories", icon: Tags },
