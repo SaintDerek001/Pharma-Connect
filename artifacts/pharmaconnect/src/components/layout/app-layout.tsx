@@ -1,5 +1,6 @@
 import React from "react";
 import { Sidebar } from "./sidebar";
+import { ThemeToggle } from "./theme-toggle";
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -9,7 +10,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         <header className="h-16 border-b bg-card flex items-center justify-between px-6 shrink-0">
           <div className="text-sm text-muted-foreground">PharmaConnect Portal</div>
           <div className="flex items-center gap-4">
-             {/* Role selector would go here */}
+             <ThemeToggle />
           </div>
         </header>
         <main className="flex-1 overflow-y-auto p-6">

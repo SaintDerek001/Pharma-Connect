@@ -1,14 +1,14 @@
 import React from "react";
 import { Link, useLocation } from "wouter";
 import { Home, Pill, Box, FileText, ShoppingCart, BarChart3, Bell, AlertTriangle, BookOpen, Users, Tags, MessageSquare } from "lucide-react";
-import { useGetUnreadCount } from "@workspace/api-client-react";
+import { useGetUnreadCount, getGetUnreadCountQueryKey } from "@workspace/api-client-react";
 
 export function Sidebar() {
   const [location] = useLocation();
 
   const { data: unreadData } = useGetUnreadCount(
     { userId: 1 },
-    { query: { refetchInterval: 5000 } }
+    { query: { queryKey: getGetUnreadCountQueryKey({ userId: 1 }), refetchInterval: 5000 } }
   );
 
   const unreadCount = unreadData?.count || 0;

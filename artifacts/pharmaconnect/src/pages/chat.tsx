@@ -7,6 +7,7 @@ import {
   useSendMessage,
   useMarkConversationRead,
   useListPrescriptions,
+  getGetConversationMessagesQueryKey,
 } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
@@ -39,6 +40,7 @@ export default function Chat() {
     {},
     {
       query: {
+        queryKey: getGetConversationMessagesQueryKey(selectedConversationId as number, {}),
         enabled: selectedConversationId !== null,
         refetchInterval: 3000,
       },
@@ -191,7 +193,7 @@ export default function Chat() {
                         <SelectItem value="none">None</SelectItem>
                         {prescriptions?.map((p) => (
                           <SelectItem key={p.id} value={p.id.toString()}>
-                            {p.medicineName} ({p.dosage})
+                            {p.medicines || `Prescription #${p.id}`}
                           </SelectItem>
                         ))}
                       </SelectContent>
