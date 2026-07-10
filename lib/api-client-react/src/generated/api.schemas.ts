@@ -519,6 +519,23 @@ export interface BloodSugarReadingInput {
   notes?: string;
 }
 
+export interface DrugSummaryRequest {
+  query: string;
+}
+
+export interface DrugSummaryResponse {
+  summary: string;
+}
+
+export interface IdentifyMedicineRequest {
+  /** Base64-encoded image data (no data URL prefix) */
+  imageBase64: string;
+}
+
+export interface IdentifyMedicineResponse {
+  result: string;
+}
+
 export type ListMedicinesParams = {
 search?: string;
 category?: string;

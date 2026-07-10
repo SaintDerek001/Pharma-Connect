@@ -1,17 +1,40 @@
 import React, { useState } from "react";
+import { useIdentifyMedicine } from "@workspace/api-client-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Camera, Info, Upload } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Camera, Info, Upload, AlertCircle } from "lucide-react";
+
+function fileToBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = reader.result as string;
+      resolve(result.split(",")[1] ?? "");
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
 
 export default function MedicineIdentifier() {
   const [preview, setPreview] = useState<string | null>(null);
+  const [imageBase64, setImageBase64] = useState<string | null>(null);
+  const identifyMutation = useIdentifyMedicine();
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       setPreview(URL.createObjectURL(file));
+      const base64 = await fileToBase64(file);
+      setImageBase64(base64);
     }
+  };
+
+  const handleIdentify = () => {
+    if (!imageBase64) return;
+    identifyMutation.mutate({ data: { imageBase64 } });
   };
 
   return (
@@ -47,16 +70,43 @@ export default function MedicineIdentifier() {
             <input id="medicine-image" type="file" accept="image/*" className="hidden" onChange={handleFileChange} data-testid="input-medicine-image" />
           </label>
 
-          <Button disabled className="w-full" data-testid="button-identify">
-            Identify Medicine with AI
+          <Button
+            className="w-full"
+            disabled={!imageBase64 || identifyMutation.isPending}
+            onClick={handleIdentify}
+            data-testid="button-identify"
+          >
+            {identifyMutation.isPending ? "Analyzing..." : "Identify Medicine with AI"}
           </Button>
+
+          {identifyMutation.isPending && (
+            <div className="space-y-2">
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-4 w-2/3" />
+            </div>
+          )}
+
+          {identifyMutation.isError && (
+            <Alert variant="destructive">
+              <AlertCircle className="h-4 w-4" />
+              <AlertTitle>Something went wrong</AlertTitle>
+              <AlertDescription>Could not analyze the image. Please try again.</AlertDescription>
+            </Alert>
+          )}
+
+          {identifyMutation.isSuccess && (
+            <div className="rounded-lg border p-4 whitespace-pre-wrap text-sm" data-testid="result-medicine-identification">
+              {identifyMutation.data.result}
+            </div>
+          )}
 
           <Alert>
             <Info className="h-4 w-4" />
-            <AlertTitle>Coming soon</AlertTitle>
+            <AlertTitle>AI-generated content</AlertTitle>
             <AlertDescription>
-              This AI feature requires an OpenAI API key to be configured. Once connected, it will
-              analyze uploaded images to identify medicines and provide details.
+              Visual identification is not always reliable. Always confirm with a licensed
+              pharmacist before taking any medication.
             </AlertDescription>
           </Alert>
         </CardContent>

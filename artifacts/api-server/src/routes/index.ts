@@ -11,6 +11,7 @@ import interactionsRouter from "./interactions";
 import analyticsRouter from "./analytics";
 import chatRouter from "./chat";
 import healthTrackersRouter from "./health-trackers";
+import aiRouter from "./ai";
 
 const router: IRouter = Router();
 
@@ -26,5 +27,6 @@ router.use(interactionsRouter);
 router.use(analyticsRouter);
 router.use(chatRouter);
 router.use(healthTrackersRouter);
+router.use(aiRouter);
 
 export default router;

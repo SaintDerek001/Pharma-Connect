@@ -33,6 +33,8 @@ import type {
   ConversationInput,
   ConversationUpdate,
   DashboardStats,
+  DrugSummaryRequest,
+  DrugSummaryResponse,
   GetConversationMessagesParams,
   GetFeaturedMedicinesParams,
   GetPopularMedicinesParams,
@@ -40,6 +42,8 @@ import type {
   GetUnreadCount200,
   GetUnreadCountParams,
   HealthStatus,
+  IdentifyMedicineRequest,
+  IdentifyMedicineResponse,
   InteractionCheckInput,
   InteractionResult,
   ListBlogPostsParams,
@@ -3295,6 +3299,148 @@ export const useDeleteBloodSugarReading = <TError = ErrorType<unknown>,
         TContext
       > => {
       return useMutation(getDeleteBloodSugarReadingMutationOptions(options));
+    }
+
+export const getSummarizeDrugUrl = () => {
+
+
+
+
+  return `/api/ai/drug-summary`
+}
+
+/**
+ * @summary Get an AI-generated plain-language summary about a medicine
+ */
+export const summarizeDrug = async (drugSummaryRequest: DrugSummaryRequest, options?: RequestInit): Promise<DrugSummaryResponse> => {
+
+  return customFetch<DrugSummaryResponse>(getSummarizeDrugUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(drugSummaryRequest)
+  }
+);}
+
+
+
+
+
+export const getSummarizeDrugMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof summarizeDrug>>, TError,{data: BodyType<DrugSummaryRequest>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof summarizeDrug>>, TError,{data: BodyType<DrugSummaryRequest>}, TContext> => {
+
+const mutationKey = ['summarizeDrug'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof summarizeDrug>>, {data: BodyType<DrugSummaryRequest>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  summarizeDrug(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SummarizeDrugMutationResult = NonNullable<Awaited<ReturnType<typeof summarizeDrug>>>
+    export type SummarizeDrugMutationBody = BodyType<DrugSummaryRequest>
+    export type SummarizeDrugMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Get an AI-generated plain-language summary about a medicine
+ */
+export const useSummarizeDrug = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof summarizeDrug>>, TError,{data: BodyType<DrugSummaryRequest>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof summarizeDrug>>,
+        TError,
+        {data: BodyType<DrugSummaryRequest>},
+        TContext
+      > => {
+      return useMutation(getSummarizeDrugMutationOptions(options));
+    }
+
+export const getIdentifyMedicineUrl = () => {
+
+
+
+
+  return `/api/ai/identify-medicine`
+}
+
+/**
+ * @summary Identify a medicine from an uploaded image using AI
+ */
+export const identifyMedicine = async (identifyMedicineRequest: IdentifyMedicineRequest, options?: RequestInit): Promise<IdentifyMedicineResponse> => {
+
+  return customFetch<IdentifyMedicineResponse>(getIdentifyMedicineUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(identifyMedicineRequest)
+  }
+);}
+
+
+
+
+
+export const getIdentifyMedicineMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof identifyMedicine>>, TError,{data: BodyType<IdentifyMedicineRequest>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof identifyMedicine>>, TError,{data: BodyType<IdentifyMedicineRequest>}, TContext> => {
+
+const mutationKey = ['identifyMedicine'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof identifyMedicine>>, {data: BodyType<IdentifyMedicineRequest>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  identifyMedicine(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type IdentifyMedicineMutationResult = NonNullable<Awaited<ReturnType<typeof identifyMedicine>>>
+    export type IdentifyMedicineMutationBody = BodyType<IdentifyMedicineRequest>
+    export type IdentifyMedicineMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Identify a medicine from an uploaded image using AI
+ */
+export const useIdentifyMedicine = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof identifyMedicine>>, TError,{data: BodyType<IdentifyMedicineRequest>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof identifyMedicine>>,
+        TError,
+        {data: BodyType<IdentifyMedicineRequest>},
+        TContext
+      > => {
+      return useMutation(getIdentifyMedicineMutationOptions(options));
     }
 
 export const getMarkConversationReadUrl = (id: number,) => {

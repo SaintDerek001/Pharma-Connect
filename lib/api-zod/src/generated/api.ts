@@ -1055,6 +1055,30 @@ export const DeleteBloodSugarReadingResponse = zod.void()
 
 
 /**
+ * @summary Get an AI-generated plain-language summary about a medicine
+ */
+export const SummarizeDrugBody = zod.object({
+  "query": zod.string()
+})
+
+export const SummarizeDrugResponse = zod.object({
+  "summary": zod.string()
+})
+
+
+/**
+ * @summary Identify a medicine from an uploaded image using AI
+ */
+export const IdentifyMedicineBody = zod.object({
+  "imageBase64": zod.string().describe('Base64-encoded image data (no data URL prefix)')
+})
+
+export const IdentifyMedicineResponse = zod.object({
+  "result": zod.string()
+})
+
+
+/**
  * @summary Mark all messages in conversation as read for a user
  */
 export const MarkConversationReadParams = zod.object({
