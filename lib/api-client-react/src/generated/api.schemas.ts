@@ -460,6 +460,65 @@ export interface MessageInput {
   content: string;
 }
 
+export interface BloodPressureReading {
+  id: number;
+  userId: number;
+  systolic: number;
+  diastolic: number;
+  /** @nullable */
+  pulse?: number | null;
+  /** @nullable */
+  notes?: string | null;
+  recordedAt: string;
+}
+
+export interface BloodPressureReadingInput {
+  userId: number;
+  systolic: number;
+  diastolic: number;
+  pulse?: number;
+  notes?: string;
+}
+
+export type BloodSugarReadingMealContext = typeof BloodSugarReadingMealContext[keyof typeof BloodSugarReadingMealContext];
+
+
+export const BloodSugarReadingMealContext = {
+  fasting: 'fasting',
+  before_meal: 'before_meal',
+  after_meal: 'after_meal',
+  bedtime: 'bedtime',
+  random: 'random',
+} as const;
+
+export interface BloodSugarReading {
+  id: number;
+  userId: number;
+  glucoseMgDl: number;
+  mealContext: BloodSugarReadingMealContext;
+  /** @nullable */
+  notes?: string | null;
+  recordedAt: string;
+}
+
+export type BloodSugarReadingInputMealContext = typeof BloodSugarReadingInputMealContext[keyof typeof BloodSugarReadingInputMealContext];
+
+
+export const BloodSugarReadingInputMealContext = {
+  fasting: 'fasting',
+  before_meal: 'before_meal',
+  after_meal: 'after_meal',
+  bedtime: 'bedtime',
+  random: 'random',
+} as const;
+
+export interface BloodSugarReadingInput {
+  userId: number;
+  glucoseMgDl: number;
+  mealContext: BloodSugarReadingInputMealContext;
+  notes?: string;
+}
+
 export type ListMedicinesParams = {
 search?: string;
 category?: string;
@@ -547,6 +606,14 @@ export type GetConversationMessagesParams = {
  * Only return messages after this message ID (for polling)
  */
 since?: number;
+};
+
+export type ListBloodPressureReadingsParams = {
+userId: number;
+};
+
+export type ListBloodSugarReadingsParams = {
+userId: number;
 };
 
 export type MarkConversationReadBody = {

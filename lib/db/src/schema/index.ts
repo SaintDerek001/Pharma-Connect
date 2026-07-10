@@ -6,3 +6,4 @@ export * from "./users";
 export * from "./reminders";
 export * from "./blog";
 export * from "./chat";
+export * from "./health-trackers";

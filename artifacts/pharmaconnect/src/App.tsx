@@ -6,6 +6,7 @@ import NotFound from "@/pages/not-found";
 import { AppLayout } from "@/components/layout/app-layout";
 import { ThemeProvider } from "@/lib/theme-provider";
 
+import Landing from "@/pages/landing";
 import Dashboard from "@/pages/dashboard";
 import Medicines from "@/pages/medicines";
 import MedicineDetail from "@/pages/medicine-detail";
@@ -21,14 +22,22 @@ import Users from "@/pages/users";
 import Categories from "@/pages/categories";
 import Chat from "@/pages/chat";
 import SymptomChecker from "@/pages/symptom-checker";
+import MedicineCompare from "@/pages/medicine-compare";
+import DosageCalculator from "@/pages/dosage-calculator";
+import BmiCalculator from "@/pages/bmi-calculator";
+import BloodPressureTracker from "@/pages/blood-pressure-tracker";
+import BloodSugarTracker from "@/pages/blood-sugar-tracker";
+import PregnancySafety from "@/pages/pregnancy-safety";
+import DrugSummarizer from "@/pages/drug-summarizer";
+import MedicineIdentifier from "@/pages/medicine-identifier";
 
 const queryClient = new QueryClient();
 
-function Router() {
+function PortalRouter() {
   return (
     <AppLayout>
       <Switch>
-        <Route path="/" component={Dashboard} />
+        <Route path="/dashboard" component={Dashboard} />
         <Route path="/chat" component={Chat} />
         <Route path="/medicines" component={Medicines} />
         <Route path="/medicines/:id" component={MedicineDetail} />
@@ -38,14 +47,33 @@ function Router() {
         <Route path="/analytics" component={Analytics} />
         <Route path="/reminders" component={Reminders} />
         <Route path="/interactions" component={Interactions} />
+        <Route path="/symptom-checker" component={SymptomChecker} />
+        <Route path="/compare" component={MedicineCompare} />
+        <Route path="/dosage-calculator" component={DosageCalculator} />
+        <Route path="/bmi-calculator" component={BmiCalculator} />
+        <Route path="/bp-tracker" component={BloodPressureTracker} />
+        <Route path="/blood-sugar-tracker" component={BloodSugarTracker} />
+        <Route path="/pregnancy-safety" component={PregnancySafety} />
+        <Route path="/drug-summarizer" component={DrugSummarizer} />
+        <Route path="/medicine-identifier" component={MedicineIdentifier} />
         <Route path="/blog" component={Blog} />
         <Route path="/blog/:id" component={BlogDetail} />
         <Route path="/users" component={Users} />
         <Route path="/categories" component={Categories} />
-        <Route path="/symptom-checker" component={SymptomChecker} />
         <Route component={NotFound} />
       </Switch>
     </AppLayout>
+  );
+}
+
+function Router() {
+  return (
+    <Switch>
+      <Route path="/" component={Landing} />
+      <Route>
+        <PortalRouter />
+      </Route>
+    </Switch>
   );
 }
 

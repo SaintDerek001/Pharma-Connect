@@ -22,6 +22,10 @@ import type {
 import type {
   BlogPost,
   BlogPostInput,
+  BloodPressureReading,
+  BloodPressureReadingInput,
+  BloodSugarReading,
+  BloodSugarReadingInput,
   Category,
   CategoryDistribution,
   CategoryInput,
@@ -39,6 +43,8 @@ import type {
   InteractionCheckInput,
   InteractionResult,
   ListBlogPostsParams,
+  ListBloodPressureReadingsParams,
+  ListBloodSugarReadingsParams,
   ListConversationsParams,
   ListMedicinesParams,
   ListOrdersParams,
@@ -2837,6 +2843,458 @@ export const useSendMessage = <TError = ErrorType<unknown>,
         TContext
       > => {
       return useMutation(getSendMessageMutationOptions(options));
+    }
+
+export const getListBloodPressureReadingsUrl = (params: ListBloodPressureReadingsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/bp-readings?${stringifiedParams}` : `/api/bp-readings`
+}
+
+/**
+ * @summary List blood pressure readings
+ */
+export const listBloodPressureReadings = async (params: ListBloodPressureReadingsParams, options?: RequestInit): Promise<BloodPressureReading[]> => {
+
+  return customFetch<BloodPressureReading[]>(getListBloodPressureReadingsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListBloodPressureReadingsQueryKey = (params?: ListBloodPressureReadingsParams,) => {
+    return [
+    `/api/bp-readings`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListBloodPressureReadingsQueryOptions = <TData = Awaited<ReturnType<typeof listBloodPressureReadings>>, TError = ErrorType<unknown>>(params: ListBloodPressureReadingsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listBloodPressureReadings>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListBloodPressureReadingsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listBloodPressureReadings>>> = ({ signal }) => listBloodPressureReadings(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listBloodPressureReadings>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListBloodPressureReadingsQueryResult = NonNullable<Awaited<ReturnType<typeof listBloodPressureReadings>>>
+export type ListBloodPressureReadingsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List blood pressure readings
+ */
+
+export function useListBloodPressureReadings<TData = Awaited<ReturnType<typeof listBloodPressureReadings>>, TError = ErrorType<unknown>>(
+ params: ListBloodPressureReadingsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listBloodPressureReadings>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListBloodPressureReadingsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreateBloodPressureReadingUrl = () => {
+
+
+
+
+  return `/api/bp-readings`
+}
+
+/**
+ * @summary Log a blood pressure reading
+ */
+export const createBloodPressureReading = async (bloodPressureReadingInput: BloodPressureReadingInput, options?: RequestInit): Promise<BloodPressureReading> => {
+
+  return customFetch<BloodPressureReading>(getCreateBloodPressureReadingUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(bloodPressureReadingInput)
+  }
+);}
+
+
+
+
+
+export const getCreateBloodPressureReadingMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createBloodPressureReading>>, TError,{data: BodyType<BloodPressureReadingInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createBloodPressureReading>>, TError,{data: BodyType<BloodPressureReadingInput>}, TContext> => {
+
+const mutationKey = ['createBloodPressureReading'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createBloodPressureReading>>, {data: BodyType<BloodPressureReadingInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createBloodPressureReading(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateBloodPressureReadingMutationResult = NonNullable<Awaited<ReturnType<typeof createBloodPressureReading>>>
+    export type CreateBloodPressureReadingMutationBody = BodyType<BloodPressureReadingInput>
+    export type CreateBloodPressureReadingMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Log a blood pressure reading
+ */
+export const useCreateBloodPressureReading = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createBloodPressureReading>>, TError,{data: BodyType<BloodPressureReadingInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createBloodPressureReading>>,
+        TError,
+        {data: BodyType<BloodPressureReadingInput>},
+        TContext
+      > => {
+      return useMutation(getCreateBloodPressureReadingMutationOptions(options));
+    }
+
+export const getDeleteBloodPressureReadingUrl = (id: number,) => {
+
+
+
+
+  return `/api/bp-readings/${id}`
+}
+
+/**
+ * @summary Delete a blood pressure reading
+ */
+export const deleteBloodPressureReading = async (id: number, options?: RequestInit): Promise<void> => {
+
+  return customFetch<void>(getDeleteBloodPressureReadingUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeleteBloodPressureReadingMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteBloodPressureReading>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteBloodPressureReading>>, TError,{id: number}, TContext> => {
+
+const mutationKey = ['deleteBloodPressureReading'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteBloodPressureReading>>, {id: number}> = (props) => {
+          const {id} = props ?? {};
+
+          return  deleteBloodPressureReading(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteBloodPressureReadingMutationResult = NonNullable<Awaited<ReturnType<typeof deleteBloodPressureReading>>>
+
+    export type DeleteBloodPressureReadingMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Delete a blood pressure reading
+ */
+export const useDeleteBloodPressureReading = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteBloodPressureReading>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteBloodPressureReading>>,
+        TError,
+        {id: number},
+        TContext
+      > => {
+      return useMutation(getDeleteBloodPressureReadingMutationOptions(options));
+    }
+
+export const getListBloodSugarReadingsUrl = (params: ListBloodSugarReadingsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/blood-sugar-readings?${stringifiedParams}` : `/api/blood-sugar-readings`
+}
+
+/**
+ * @summary List blood sugar readings
+ */
+export const listBloodSugarReadings = async (params: ListBloodSugarReadingsParams, options?: RequestInit): Promise<BloodSugarReading[]> => {
+
+  return customFetch<BloodSugarReading[]>(getListBloodSugarReadingsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListBloodSugarReadingsQueryKey = (params?: ListBloodSugarReadingsParams,) => {
+    return [
+    `/api/blood-sugar-readings`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListBloodSugarReadingsQueryOptions = <TData = Awaited<ReturnType<typeof listBloodSugarReadings>>, TError = ErrorType<unknown>>(params: ListBloodSugarReadingsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listBloodSugarReadings>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListBloodSugarReadingsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listBloodSugarReadings>>> = ({ signal }) => listBloodSugarReadings(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listBloodSugarReadings>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListBloodSugarReadingsQueryResult = NonNullable<Awaited<ReturnType<typeof listBloodSugarReadings>>>
+export type ListBloodSugarReadingsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List blood sugar readings
+ */
+
+export function useListBloodSugarReadings<TData = Awaited<ReturnType<typeof listBloodSugarReadings>>, TError = ErrorType<unknown>>(
+ params: ListBloodSugarReadingsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listBloodSugarReadings>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListBloodSugarReadingsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreateBloodSugarReadingUrl = () => {
+
+
+
+
+  return `/api/blood-sugar-readings`
+}
+
+/**
+ * @summary Log a blood sugar reading
+ */
+export const createBloodSugarReading = async (bloodSugarReadingInput: BloodSugarReadingInput, options?: RequestInit): Promise<BloodSugarReading> => {
+
+  return customFetch<BloodSugarReading>(getCreateBloodSugarReadingUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(bloodSugarReadingInput)
+  }
+);}
+
+
+
+
+
+export const getCreateBloodSugarReadingMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createBloodSugarReading>>, TError,{data: BodyType<BloodSugarReadingInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createBloodSugarReading>>, TError,{data: BodyType<BloodSugarReadingInput>}, TContext> => {
+
+const mutationKey = ['createBloodSugarReading'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createBloodSugarReading>>, {data: BodyType<BloodSugarReadingInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createBloodSugarReading(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateBloodSugarReadingMutationResult = NonNullable<Awaited<ReturnType<typeof createBloodSugarReading>>>
+    export type CreateBloodSugarReadingMutationBody = BodyType<BloodSugarReadingInput>
+    export type CreateBloodSugarReadingMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Log a blood sugar reading
+ */
+export const useCreateBloodSugarReading = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createBloodSugarReading>>, TError,{data: BodyType<BloodSugarReadingInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createBloodSugarReading>>,
+        TError,
+        {data: BodyType<BloodSugarReadingInput>},
+        TContext
+      > => {
+      return useMutation(getCreateBloodSugarReadingMutationOptions(options));
+    }
+
+export const getDeleteBloodSugarReadingUrl = (id: number,) => {
+
+
+
+
+  return `/api/blood-sugar-readings/${id}`
+}
+
+/**
+ * @summary Delete a blood sugar reading
+ */
+export const deleteBloodSugarReading = async (id: number, options?: RequestInit): Promise<void> => {
+
+  return customFetch<void>(getDeleteBloodSugarReadingUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeleteBloodSugarReadingMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteBloodSugarReading>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteBloodSugarReading>>, TError,{id: number}, TContext> => {
+
+const mutationKey = ['deleteBloodSugarReading'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteBloodSugarReading>>, {id: number}> = (props) => {
+          const {id} = props ?? {};
+
+          return  deleteBloodSugarReading(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteBloodSugarReadingMutationResult = NonNullable<Awaited<ReturnType<typeof deleteBloodSugarReading>>>
+
+    export type DeleteBloodSugarReadingMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Delete a blood sugar reading
+ */
+export const useDeleteBloodSugarReading = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteBloodSugarReading>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteBloodSugarReading>>,
+        TError,
+        {id: number},
+        TContext
+      > => {
+      return useMutation(getDeleteBloodSugarReadingMutationOptions(options));
     }
 
 export const getMarkConversationReadUrl = (id: number,) => {

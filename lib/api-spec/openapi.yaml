@@ -31,6 +31,8 @@ tags:
     description: Drug interaction checker
   - name: analytics
     description: Analytics and dashboard
+  - name: health-trackers
+    description: Blood pressure and blood sugar tracking
 paths:
   /healthz:
     get:
@@ -730,6 +732,108 @@ paths:
               schema:
                 $ref: "#/components/schemas/Message"
 
+  /bp-readings:
+    get:
+      operationId: listBloodPressureReadings
+      tags: [health-trackers]
+      summary: List blood pressure readings
+      parameters:
+        - name: userId
+          in: query
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: List of readings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BloodPressureReading"
+    post:
+      operationId: createBloodPressureReading
+      tags: [health-trackers]
+      summary: Log a blood pressure reading
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BloodPressureReadingInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BloodPressureReading"
+
+  /bp-readings/{id}:
+    delete:
+      operationId: deleteBloodPressureReading
+      tags: [health-trackers]
+      summary: Delete a blood pressure reading
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "204":
+          description: Deleted
+
+  /blood-sugar-readings:
+    get:
+      operationId: listBloodSugarReadings
+      tags: [health-trackers]
+      summary: List blood sugar readings
+      parameters:
+        - name: userId
+          in: query
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: List of readings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BloodSugarReading"
+    post:
+      operationId: createBloodSugarReading
+      tags: [health-trackers]
+      summary: Log a blood sugar reading
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BloodSugarReadingInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BloodSugarReading"
+
+  /blood-sugar-readings/{id}:
+    delete:
+      operationId: deleteBloodSugarReading
+      tags: [health-trackers]
+      summary: Delete a blood sugar reading
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "204":
+          description: Deleted
+
   /conversations/{id}/read:
     post:
       operationId: markConversationRead
@@ -1242,3 +1346,45 @@ components:
         senderName: { type: string }
         senderRole: { type: string }
         content: { type: string }
+
+    BloodPressureReading:
+      type: object
+      required: [id, userId, systolic, diastolic, recordedAt]
+      properties:
+        id: { type: integer }
+        userId: { type: integer }
+        systolic: { type: integer }
+        diastolic: { type: integer }
+        pulse: { type: ["integer", "null"] }
+        notes: { type: ["string", "null"] }
+        recordedAt: { type: string }
+
+    BloodPressureReadingInput:
+      type: object
+      required: [userId, systolic, diastolic]
+      properties:
+        userId: { type: integer }
+        systolic: { type: integer }
+        diastolic: { type: integer }
+        pulse: { type: integer }
+        notes: { type: string }
+
+    BloodSugarReading:
+      type: object
+      required: [id, userId, glucoseMgDl, mealContext, recordedAt]
+      properties:
+        id: { type: integer }
+        userId: { type: integer }
+        glucoseMgDl: { type: integer }
+        mealContext: { type: string, enum: [fasting, before_meal, after_meal, bedtime, random] }
+        notes: { type: ["string", "null"] }
+        recordedAt: { type: string }
+
+    BloodSugarReadingInput:
+      type: object
+      required: [userId, glucoseMgDl, mealContext]
+      properties:
+        userId: { type: integer }
+        glucoseMgDl: { type: integer }
+        mealContext: { type: string, enum: [fasting, before_meal, after_meal, bedtime, random] }
+        notes: { type: string }

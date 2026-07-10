@@ -956,6 +956,105 @@ export const SendMessageResponse = zod.object({
 
 
 /**
+ * @summary List blood pressure readings
+ */
+export const ListBloodPressureReadingsQueryParams = zod.object({
+  "userId": zod.coerce.number()
+})
+
+export const ListBloodPressureReadingsResponseItem = zod.object({
+  "id": zod.number(),
+  "userId": zod.number(),
+  "systolic": zod.number(),
+  "diastolic": zod.number(),
+  "pulse": zod.number().nullish(),
+  "notes": zod.string().nullish(),
+  "recordedAt": zod.string()
+})
+export const ListBloodPressureReadingsResponse = zod.array(ListBloodPressureReadingsResponseItem)
+
+
+/**
+ * @summary Log a blood pressure reading
+ */
+export const CreateBloodPressureReadingBody = zod.object({
+  "userId": zod.number(),
+  "systolic": zod.number(),
+  "diastolic": zod.number(),
+  "pulse": zod.number().optional(),
+  "notes": zod.string().optional()
+})
+
+export const CreateBloodPressureReadingResponse = zod.object({
+  "id": zod.number(),
+  "userId": zod.number(),
+  "systolic": zod.number(),
+  "diastolic": zod.number(),
+  "pulse": zod.number().nullish(),
+  "notes": zod.string().nullish(),
+  "recordedAt": zod.string()
+})
+
+
+/**
+ * @summary Delete a blood pressure reading
+ */
+export const DeleteBloodPressureReadingParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const DeleteBloodPressureReadingResponse = zod.void()
+
+
+/**
+ * @summary List blood sugar readings
+ */
+export const ListBloodSugarReadingsQueryParams = zod.object({
+  "userId": zod.coerce.number()
+})
+
+export const ListBloodSugarReadingsResponseItem = zod.object({
+  "id": zod.number(),
+  "userId": zod.number(),
+  "glucoseMgDl": zod.number(),
+  "mealContext": zod.enum(['fasting', 'before_meal', 'after_meal', 'bedtime', 'random']),
+  "notes": zod.string().nullish(),
+  "recordedAt": zod.string()
+})
+export const ListBloodSugarReadingsResponse = zod.array(ListBloodSugarReadingsResponseItem)
+
+
+/**
+ * @summary Log a blood sugar reading
+ */
+export const CreateBloodSugarReadingBody = zod.object({
+  "userId": zod.number(),
+  "glucoseMgDl": zod.number(),
+  "mealContext": zod.enum(['fasting', 'before_meal', 'after_meal', 'bedtime', 'random']),
+  "notes": zod.string().optional()
+})
+
+export const CreateBloodSugarReadingResponse = zod.object({
+  "id": zod.number(),
+  "userId": zod.number(),
+  "glucoseMgDl": zod.number(),
+  "mealContext": zod.enum(['fasting', 'before_meal', 'after_meal', 'bedtime', 'random']),
+  "notes": zod.string().nullish(),
+  "recordedAt": zod.string()
+})
+
+
+/**
+ * @summary Delete a blood sugar reading
+ */
+export const DeleteBloodSugarReadingParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const DeleteBloodSugarReadingResponse = zod.void()
+
+
+/**
  * @summary Mark all messages in conversation as read for a user
  */
 export const MarkConversationReadParams = zod.object({
