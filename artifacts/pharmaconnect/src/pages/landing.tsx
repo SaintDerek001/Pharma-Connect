@@ -11,6 +11,8 @@ import {
   Bell,
   ArrowRight,
   CheckCircle2,
+  LogIn,
+  UserPlus,
 } from "lucide-react";
 
 const FEATURES = [
@@ -55,12 +57,20 @@ export default function Landing() {
             <Pill className="h-6 w-6" />
             PharmaConnect
           </div>
-          <Link href="/dashboard">
-            <Button data-testid="button-header-enter-portal">
-              Enter Portal
-              <ArrowRight className="h-4 w-4 ml-2" />
-            </Button>
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link href="/login">
+              <Button variant="outline" data-testid="button-header-login">
+                <LogIn className="h-4 w-4 mr-2" />
+                Sign in
+              </Button>
+            </Link>
+            <Link href="/signup">
+              <Button data-testid="button-header-signup">
+                <UserPlus className="h-4 w-4 mr-2" />
+                Sign up
+              </Button>
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -77,15 +87,16 @@ export default function Landing() {
           prescriptions, inventory, interactions, and real-time communication, all in sync.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <Link href="/dashboard">
-            <Button size="lg" className="w-full sm:w-auto" data-testid="button-hero-enter-portal">
-              Enter Portal
-              <ArrowRight className="h-4 w-4 ml-2" />
+          <Link href="/signup">
+            <Button size="lg" className="w-full sm:w-auto" data-testid="button-hero-signup">
+              <UserPlus className="h-4 w-4 mr-2" />
+              Get started free
             </Button>
           </Link>
-          <Link href="/symptom-checker">
-            <Button size="lg" variant="outline" className="w-full sm:w-auto" data-testid="button-hero-symptom-checker">
-              Try the Symptom Checker
+          <Link href="/login">
+            <Button size="lg" variant="outline" className="w-full sm:w-auto" data-testid="button-hero-login">
+              <LogIn className="h-4 w-4 mr-2" />
+              Sign in
             </Button>
           </Link>
         </div>
@@ -140,14 +151,22 @@ export default function Landing() {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 text-center">
         <h2 className="text-3xl font-bold mb-4">Ready to get started?</h2>
         <p className="text-muted-foreground mb-8">
-          Jump into the portal to manage medicines, prescriptions, and patient care today.
+          Join thousands managing medicines, prescriptions, and patient care on PharmaConnect.
         </p>
-        <Link href="/dashboard">
-          <Button size="lg" data-testid="button-footer-enter-portal">
-            Enter Portal
-            <ArrowRight className="h-4 w-4 ml-2" />
-          </Button>
-        </Link>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <Link href="/signup">
+            <Button size="lg" data-testid="button-footer-signup">
+              <UserPlus className="h-4 w-4 mr-2" />
+              Create an account
+            </Button>
+          </Link>
+          <Link href="/login">
+            <Button size="lg" variant="outline" data-testid="button-footer-login">
+              <LogIn className="h-4 w-4 mr-2" />
+              Sign in
+            </Button>
+          </Link>
+        </div>
       </section>
 
       <footer className="border-t py-8">
