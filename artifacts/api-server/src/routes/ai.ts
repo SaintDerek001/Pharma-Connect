@@ -12,6 +12,16 @@ function getClient() {
   return new OpenAI({ apiKey });
 }
 
+function getAiErrorMessage(err: unknown, fallback: string): string {
+  if (err && typeof err === "object") {
+    const error = err as { status?: number; code?: string };
+    if (error.status === 429 || error.code === "credit_balance_exhausted") {
+      return "The AI service has no remaining credits. Add API credits to the OpenAI account connected to this app, then try again.";
+    }
+  }
+  return fallback;
+}
+
 router.post("/ai/drug-summary", async (req, res): Promise<void> => {
   const parsed = SummarizeDrugBody.safeParse(req.body);
   if (!parsed.success) {
@@ -38,7 +48,9 @@ router.post("/ai/drug-summary", async (req, res): Promise<void> => {
     res.json({ summary });
   } catch (err) {
     req.log.error({ err }, "drug summary generation failed");
-    res.status(502).json({ error: "Failed to generate AI summary" });
+    res.status(502).json({
+      error: getAiErrorMessage(err, "Failed to generate AI summary. Please try again."),
+    });
   }
 });
 
@@ -77,7 +89,9 @@ router.post("/ai/identify-medicine", async (req, res): Promise<void> => {
     res.json({ result });
   } catch (err) {
     req.log.error({ err }, "medicine identification failed");
-    res.status(502).json({ error: "Failed to analyze image" });
+    res.status(502).json({
+      error: getAiErrorMessage(err, "Failed to analyze the image. Please try again."),
+    });
   }
 });
 

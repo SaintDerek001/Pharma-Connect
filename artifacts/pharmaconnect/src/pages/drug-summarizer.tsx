@@ -60,7 +60,11 @@ export default function DrugSummarizer() {
             <Alert variant="destructive">
               <AlertCircle className="h-4 w-4" />
               <AlertTitle>Something went wrong</AlertTitle>
-              <AlertDescription>Could not generate a summary. Please try again.</AlertDescription>
+              <AlertDescription>
+                {summarizeMutation.error instanceof Error
+                  ? summarizeMutation.error.message
+                  : "Could not generate a summary. Please try again."}
+              </AlertDescription>
             </Alert>
           )}
 

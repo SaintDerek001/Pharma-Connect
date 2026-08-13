@@ -91,7 +91,11 @@ export default function MedicineIdentifier() {
             <Alert variant="destructive">
               <AlertCircle className="h-4 w-4" />
               <AlertTitle>Something went wrong</AlertTitle>
-              <AlertDescription>Could not analyze the image. Please try again.</AlertDescription>
+              <AlertDescription>
+                {identifyMutation.error instanceof Error
+                  ? identifyMutation.error.message
+                  : "Could not analyze the image. Please try again."}
+              </AlertDescription>
             </Alert>
           )}
 
